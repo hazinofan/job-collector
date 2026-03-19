@@ -1,8 +1,9 @@
 from fastapi import FastAPI
-from app.db import Base, engine
+from app.db import Base, engine, sync_missing_columns
 from app.api.jobs import router as jobs_router
 
 Base.metadata.create_all(bind=engine)
+sync_missing_columns()
 
 app = FastAPI(title="Dev Jobs Collector API")
 
